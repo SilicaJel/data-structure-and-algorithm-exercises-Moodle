@@ -1,0 +1,12 @@
+def custom_encoder(text):
+    reference_string = 'abcdefghijklmnopqrstuvwxyz'
+    positions = []
+    
+    for char in text:
+        lower_char = char.lower()  # ensure case-insensitive matching
+        if lower_char in reference_string:
+            positions.append(ord(lower_char) - ord('a'))
+        else:
+            positions.append(-1)
+    
+    return positions
